@@ -269,7 +269,38 @@ adb shell settings put secure upload_log_pref 0
 
 以下脚本为**安全推荐方案**（保留高德地图、WPS 精简版、输入法、小米钱包、小爱同学与负一屏；仅清理推广、停用 5 个受保护自带娱乐包、用 `appops` 锁死 15 个纯广告与纯遥测系统组件，并关闭 3 个系统广告 `settings` 项）。
 
-### 9.1 Windows PowerShell 7 一键执行脚本
+### 9.0 直接运行本仓库 `scripts/` 独立脚本（推荐）
+
+本仓库已将完整脚本拆分为独立可执行文件，支持**预览模式**（`-DryRun` / `--dry-run`）、**多设备指定**（`-Serial` / `-s`）与**自动弹出「广告服务」页面**（`-OpenAdSettings` / `--open-ad-settings`）：
+
+- **Windows（PowerShell 7+）**
+  ```powershell
+  # 先预览将要执行的命令（不实际修改手机）
+  .\scripts\debloat-hyperos4.ps1 -DryRun
+
+  # 正式执行并在手机上自动弹出「广告服务」设置页
+  .\scripts\debloat-hyperos4.ps1 -OpenAdSettings
+
+  # 一键还原（可额外加 -ReinstallRemoved 尝试恢复预装分区应用）
+  .\scripts\restore-hyperos4.ps1
+  ```
+- **macOS / Linux / Git Bash**
+  ```bash
+  chmod +x scripts/*.sh
+
+  # 先预览
+  ./scripts/debloat-hyperos4.sh --dry-run
+
+  # 正式执行并在手机上自动弹出「广告服务」设置页
+  ./scripts/debloat-hyperos4.sh --open-ad-settings
+
+  # 一键还原（可额外加 --reinstall-removed）
+  ./scripts/restore-hyperos4.sh
+  ```
+
+如只需快速复制命令而不克隆仓库，也可直接参考下方内联脚本。
+
+### 9.1 Windows PowerShell 7 一键执行脚本（内联版）
 
 ```powershell
 # 若连接了多台设备，可设置 $dev = @("-s", "10.x.x.x:xxxxx")；单台设备留空即可
